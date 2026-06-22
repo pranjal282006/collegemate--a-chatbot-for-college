@@ -1,0 +1,131 @@
+
+{
+    "college_info": {
+      "name": "Bharat Institute of Technology (BIT)",
+      "short_name": "BIT Meerut",
+      "type": "Private",
+      "affiliation": "Dr. APJ Abdul Kalam Technical University (AKTU)",
+      "accreditation": ["NBA"],
+      "location": {
+        "address": "NH-58, Partapur Bypass, Meerut - 250103",
+        "city": "Meerut",
+        "state": "Uttar Pradesh",
+        "country": "India"
+      },
+      "official_website": "https://bitmeerut.edu.in/"
+    },
+  
+    "courses": [
+      {
+        "course_name": "B.Tech (Bachelor of Technology)",
+        "level": "Undergraduate",
+        "duration": "4 years",
+        "eligibility": "10+2 with minimum 45% marks in PCM with Physics and Mathematics as compulsory subjects."
+      },
+      {
+        "course_name": "B.Pharm (Bachelor of Pharmacy)",
+        "level": "Undergraduate",
+        "duration": "4 years",
+        "eligibility": "10+2 with minimum 45% marks in PCM/PCB with Physics and Chemistry as compulsory subjects."
+      },
+      {
+        "course_name": "D.Pharm (Diploma in Pharmacy)",
+        "level": "Diploma",
+        "duration": "2 years",
+        "eligibility": "10+2 with Physics and Chemistry as compulsory subjects."
+      },
+      {
+        "course_name": "MBA (Master of Business Administration)",
+        "level": "Postgraduate",
+        "duration": "2 years",
+        "eligibility": "Bachelor’s degree with minimum 50% marks."
+      },
+      {
+        "course_name": "MCA (Master of Computer Applications)",
+        "level": "Postgraduate",
+        "duration": "2 years",
+        "eligibility": "Bachelor’s degree with minimum 50% marks and Mathematics at 10+2 or graduation level."
+      },
+      {
+        "course_name": "M.Tech (Master of Technology)",
+        "level": "Postgraduate",
+        "duration": "2 years",
+        "eligibility": "Bachelor’s degree in relevant field with minimum 60% marks. GATE/AKTU qualified."
+      },
+      {
+        "course_name": "M.Pharm (Master of Pharmacy)",
+        "level": "Postgraduate",
+        "duration": "2 years",
+        "eligibility": "Bachelor’s degree in relevant field with minimum 60% marks. GATE/GPAT/AKTU qualified."
+      }
+    ],
+  
+    "fees": {
+      "tuition_fee": {
+        "btech_bpharm": 80088,
+        "mba_mca_mtech_mpharm": 69906,
+        "currency": "INR",
+        "note": "Tuition fee is subject to revision by the Hon’ble Fee Committee."
+      },
+      "hostel_fee": {
+        "amount": 70000,
+        "currency": "INR",
+        "frequency": "per year"
+      },
+      "other_fees_note": "Other fees including registration, refundable security, insurance, etc. are charged separately."
+    },
+  
+    "scholarships": {
+      "eligibility": "Qualified JEE Main or scored 90% or above marks in PCM.",
+      "merit_scholarships": [
+        { "percentage": "80%–89.9%", "amount": 15000 },
+        { "percentage": "70%–79.9%", "amount": 10000 }
+      ],
+      "girl_child_scholarship": {
+        "scheme": "Beti Bachao Beti Padhao",
+        "amount": 5000
+      }
+    },
+  
+    "admissions": {
+      "lateral_entry": {
+        "btech": "3-year Diploma or B.Sc. degree with minimum 50% marks and Mathematics at 10+2.",
+        "bpharm": "Diploma in Pharmacy with minimum 50% marks."
+      },
+      "direct_admission": {
+        "quota": "15% seats of total intake",
+        "contact_email": "admission@bitmeerut.in"
+      },
+      "anti_donation_policy": {
+        "note": "No donation or capitation fee is taken.",
+        "report_email": "vigilance@bitmeerut.co.in"
+      }
+    },
+  
+    "documents_required": {
+      "academic": [
+        "Class 10th Certificate & Marksheet",
+        "Class 12th Certificate & Marksheet",
+        "JEE Main 2025 Scorecard / CUET 2025 Rank Card"
+      ],
+      "counseling": [
+        "UPTAC Registration Confirmation",
+        "Scanned Photograph",
+        "Scanned Signature"
+      ],
+      "certificates": [
+        "Domicile Certificate",
+        "Category Certificate (if applicable)",
+        "Income Certificate (if applicable)",
+        "Transfer/Migration Certificate",
+        "Character Certificate",
+        "Medical Fitness Certificate"
+      ]
+    },
+  
+    "contact_information": {
+      "address": "NH-58, Partapur Bypass, Meerut - 250103",
+      "phone_numbers": ["7055100530", "7055100535"]
+    }
+  }
+  

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CollegeMate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="page">
+    <div class="chat-container">
+  <div id="server-banner" class="server-banner" style="display:none">Server not reachable — the chat will not work until the backend is running.</div>
+      <div class="header">CollegeMate</div>
+      <div id="chat-window" class="chat-window">
+        <!-- messages will be appended here -->
+        <div class="bot-welcome">
+          <div class="bubble bot">
+            <div class="meta">CollegeMate <span class="time">11:27</span></div>
+            <div class="content">Hi, Welcome to CollegeMate — your campus assistant. Ask about admissions, fees, courses, scholarships, documents or contact.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- college info / quick actions -->
+      <div class="info-panel">
+        <div class="college-summary">
+          <strong>Bharat Institute of Technology (BIT) Meerut</strong>
+          <p>Affiliated with AKTU. B.Tech, B.Pharm, D.Pharm, MBA, MCA, M.Tech, M.Pharm.</p>
+        </div>
+        <div class="quick-btns">
+          <button class="quick" data-q="What are the fees for B.Tech?">Fees</button>
+          <button class="quick" data-q="What scholarships are available?">Scholarships</button>
+          <button class="quick" data-q="What courses do you offer?">Courses</button>
+          <button class="quick" data-q="How to apply for admission?">Admissions</button>
+          <button class="quick" data-q="Contact details and location">Contact</button>
+        </div>
+      </div>
+
+      <div class="composer">
+        <input id="message-input" type="text" placeholder="Enter your message..." autofocus />
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// server health handling: ping /health on load and every 10s
+async function checkServerHealth() {
+  const banner = document.getElementById('server-banner');
+  try {
+    const r = await fetch('/health', {cache: 'no-store'});
+    if (r.ok) {
+      banner.style.display = 'none';
+      input.disabled = false; sendBtn.disabled = false;
+      return true;
+    }
+  } catch (e) {
+    // fallthrough
+  }
+  banner.style.display = 'block';
+  input.disabled = true; sendBtn.disabled = true;
+  return false;
+}
+// initial check and periodic checks
+checkServerHealth();
+setInterval(checkServerHealth, 10000);
+
+const chatWindow = document.getElementById('chat-window');
+const input = document.getElementById('message-input');
+const sendBtn = document.getElementById('send-btn');
+
+function appendMessage({text, who='bot', time=(new Date()).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}) {
+  const wrapper = document.createElement('div');
+  wrapper.className = who === 'user' ? 'message user' : 'message bot';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble ' + (who === 'user' ? 'user' : 'bot');
+
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = who === 'user' ? 'You ' : 'CollegeMate ';
+  const tspan = document.createElement('span');
+  tspan.className = 'time';
+  tspan.textContent = time;
+  meta.appendChild(tspan);
+
+  const content = document.createElement('div');
+  content.className = 'content';
+  content.textContent = text;
+
+  bubble.appendChild(meta);
+  bubble.appendChild(content);
+  wrapper.appendChild(bubble);
+  chatWindow.appendChild(wrapper);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+}
+
+async function sendMessage() {
+  const msg = input.value.trim();
+  if (!msg) return;
+  appendMessage({text: msg, who: 'user'});
+  input.value = '';
+  // show typing indicator while waiting for server
+  showTypingIndicator();
+  // call server
+  try {
+    const resp = await fetch('/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({message: msg})
+    });
+    const data = await resp.json();
+    removeTypingIndicator();
+    appendMessage({text: data.reply, who: 'bot', time: data.timestamp});
+  } catch (e) {
+    removeTypingIndicator();
+    appendMessage({text: 'Network error. Could not reach server.', who: 'bot'});
+  }
+}
+
+sendBtn.addEventListener('click', sendMessage);
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') sendMessage();
+});
+
+// wire up quick question buttons
+document.querySelectorAll('.quick').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const q = btn.getAttribute('data-q') || btn.textContent;
+    input.value = q;
+    // small delay so user sees text then message is sent
+    setTimeout(() => sendMessage(), 150);
+  });
+});
+
+// typing indicator helpers
+let typingElem = null;
+function showTypingIndicator(){
+  if (typingElem) return;
+  const wrapper = document.createElement('div');
+  wrapper.className = 'message bot typing';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble bot typing-bubble';
+
+  const meta = document.createElement('div');
+  meta.className = 'meta';
+  meta.textContent = 'CollegeMate ';
+  const tspan = document.createElement('span'); tspan.className = 'time'; tspan.textContent = '';
+  meta.appendChild(tspan);
+
+  const content = document.createElement('div');
+  content.className = 'content';
+  const dots = document.createElement('div'); dots.className = 'dots';
+  for(let i=0;i<3;i++){ const d = document.createElement('span'); d.className='dot'; dots.appendChild(d); }
+  content.appendChild(dots);
+
+  bubble.appendChild(meta);
+  bubble.appendChild(content);
+  wrapper.appendChild(bubble);
+  chatWindow.appendChild(wrapper);
+  chatWindow.scrollTop = chatWindow.scrollHeight;
+  typingElem = wrapper;
+}
+
+function removeTypingIndicator(){
+  if (!typingElem) return;
+  typingElem.remove();
+  typingElem = null;
+}
+</script>
+</body>
+</html>

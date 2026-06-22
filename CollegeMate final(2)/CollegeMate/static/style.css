@@ -1,0 +1,147 @@
+* { box-sizing: border-box; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+body, html { height: 100%; margin: 0; background: #959ba9; }
+
+.page { display:flex; align-items:center; justify-content:center; height:100%; padding:20px; }
+
+/* big centered container */
+.chat-container {
+  width: 900px;
+  max-width: 96%;
+  height: 640px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f9fc 100%);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+  overflow: hidden;
+  position: relative;
+}
+
+/* header */
+.header {
+  background: #efeaea;
+  padding: 12px 18px;
+  border-bottom: 1px solid #e6e6e6;
+  font-weight: 600;
+  color: #444;
+}
+
+/* background image like the screenshot */
+.chat-window {
+  height: calc(100% - 110px);
+  padding: 18px;
+  overflow-y: auto;
+  position: relative;
+  /* visual background is handled by ::before so children remain fully opaque */
+}
+
+/* background image layer with controlled opacity */
+.chat-window::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://bitmeerut.edu.in/wp-content/uploads/2024/03/1-2-768x624-1.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.5;
+  z-index: 0;
+}
+
+/* make direct children render above the pseudo background */
+.chat-window > * { position: relative; z-index: 1 }
+
+/* message wrappers */
+.message { display: flex; margin: 12px 0; width: 100%; }
+.message.bot { justify-content: flex-start; }
+.message.user { justify-content: flex-end; }
+
+/* bubble */
+.bubble {
+  max-width: 68%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  position: relative;
+  line-height: 1.4;
+  word-wrap: break-word;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* different styles */
+.bubble.bot { background: rgba(255,255,255,0.92); color: #111; border: 1px solid rgba(0,0,0,0.06); }
+.bubble.user { background: #0b84ff; color: white; }
+
+.meta { font-size: 12px; color: #666; margin-bottom: 6px; display:flex; align-items:center; justify-content:space-between; }
+.bubble.bot .meta { color: #666; }
+.bubble.user .meta { color: rgba(255,255,255,0.9); }
+
+/* preserve newlines in bot messages for readable lists and sections */
+.bubble .content { white-space: pre-line; }
+
+/* timestamp */
+.time { font-size: 11px; margin-left: 8px; color: #999; }
+
+/* composer area */
+.composer {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 12px;
+  display:flex;
+  gap:8px;
+  background: #fff;
+  border-top: 1px solid #e6e6e6;
+}
+#message-input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+  font-size: 15px;
+}
+#send-btn {
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #4CAF50;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+#send-btn:hover { opacity: 0.95; }
+
+.server-banner {
+  background: #ffdddd;
+  color: #611;
+  padding: 8px 12px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* typing indicator */
+.bubble.typing-bubble { background: rgba(255,255,255,0.95); color:#111; }
+.message.typing { justify-content: flex-start; }
+.dots { display:inline-flex; gap:6px; align-items:center; padding:6px 0 }
+.dot {
+  width:10px; height:10px; background:#999; border-radius:50%; display:inline-block; opacity:0.35;
+  transform: translateY(0);
+  animation: typing-dot 1s infinite ease-in-out;
+}
+.dot:nth-child(1){ animation-delay: 0s }
+.dot:nth-child(2){ animation-delay: 0.12s }
+.dot:nth-child(3){ animation-delay: 0.24s }
+
+@keyframes typing-dot {
+  0% { opacity:0.25; transform:translateY(0) }
+  50%{ opacity:1; transform:translateY(-6px) }
+  100%{ opacity:0.25; transform:translateY(0) }
+}
+.college-summary { flex:1; font-size:14px; color:#333; }
+.college-summary p { margin:6px 0 0 0; color:#555; font-size:13px; }
+.quick-btns { display:flex; gap:8px; flex-wrap:wrap }
+.quick-btns .quick{ background:#0b84ff; color:#fff; border:none; padding:8px 10px; border-radius:6px; cursor:pointer; font-weight:600 }
+.quick-btns .quick:hover{ opacity:0.92 }
+
+/* smaller screens */
+@media (max-width:700px) {
+  .chat-container { height: 86vh; }
+  .bubble { max-width: 85%; }
+}
